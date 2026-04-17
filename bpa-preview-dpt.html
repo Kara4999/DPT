@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Pressure Assessment — DecisionPoint Technologies</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --dark: #111111;
+    --text: #1a1a1a;
+    --muted: #71717a;
+    --light: #fafaf9;
+    --border: #e4e4e7;
+    --accent: #292524;
+    --score-1: #dc2626;
+    --score-2: #d97706;
+    --score-3: #16a34a;
+    --score-4: #059669;
+    --score-na: #a1a1aa;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--light);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* HERO */
+  .hero {
+    background: var(--dark);
+    color: white;
+    padding: 80px 0 60px;
+  }
+
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  .hero .eyebrow {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #737373;
+    margin-bottom: 24px;
+    font-weight: 500;
+  }
+
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+
+  .hero .subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    color: #a3a3a3;
+    margin-bottom: 32px;
+  }
+
+  .hero .tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #a3a3a3;
+    border: 1px solid #404040;
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  /* CONTEXT */
+  .context {
+    padding: 56px 0 40px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .context p {
+    font-size: 15px;
+    color: #52525b;
+    max-width: 640px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .context p:last-child { margin-bottom: 0; }
+
+  .legend {
+    display: flex;
+    gap: 24px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .legend-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 11px;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  /* DIMENSIONS */
+  .dimensions {
+    padding: 48px 0 24px;
+  }
+
+  .section-header {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 32px;
+  }
+
+  .dimension {
+    display: grid;
+    grid-template-columns: 52px 1fr;
+    gap: 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: start;
+  }
+
+  .dimension:last-child { border-bottom: none; }
+
+  .score-circle {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 18px;
+    color: white;
+    margin-top: 2px;
+  }
+
+  .score-1 { background: var(--score-1); }
+  .score-2 { background: var(--score-2); }
+  .score-3 { background: var(--score-3); }
+  .score-4 { background: var(--score-4); }
+  .score-na { background: var(--score-na); }
+
+  .dim-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+  }
+
+  .dim-number {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .dim-name {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .dim-tag {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  .tag-illustrative {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  .tag-desk {
+    background: #dbeafe;
+    color: #1e40af;
+  }
+
+  .tag-session {
+    background: #f4f4f5;
+    color: #71717a;
+  }
+
+  .dim-description {
+    font-size: 14.5px;
+    color: #52525b;
+    line-height: 1.65;
+  }
+
+  /* LENSES */
+  .lenses {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .lens {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+
+  .lens-name {
+    font-size: 11px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .lens-question {
+    font-size: 15px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-style: italic;
+  }
+
+  .lens-dims {
+    font-size: 12px;
+    color: #a1a1aa;
+    margin-bottom: 12px;
+  }
+
+  .lens-finding {
+    font-size: 14.5px;
+    color: #3f3f46;
+    line-height: 1.65;
+  }
+
+  /* PATTERN */
+  .pattern {
+    background: var(--dark);
+    color: white;
+    padding: 56px 0;
+  }
+
+  .pattern h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.3px;
+  }
+
+  .pattern p {
+    font-size: 15px;
+    color: #d4d4d8;
+    line-height: 1.7;
+    max-width: 640px;
+    margin-bottom: 16px;
+  }
+
+  /* NEXT */
+  .next {
+    padding: 56px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .next h2 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: -0.3px;
+  }
+
+  .next-list {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+
+  .next-list li {
+    font-size: 15px;
+    color: #52525b;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .next-list li::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    background: var(--score-3);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 8px;
+  }
+
+  .next-cta {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 32px;
+    margin-top: 32px;
+  }
+
+  .next-cta h3 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+
+  .next-cta p {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  /* FOOTER */
+  .footer {
+    padding: 32px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .footer p {
+    font-size: 11px;
+    color: #a1a1aa;
+    letter-spacing: 0.5px;
+  }
+
+  /* SCORE BAR */
+  .score-summary {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 6px;
+    margin-top: 32px;
+    margin-bottom: 8px;
+  }
+
+  .score-pip {
+    height: 6px;
+    border-radius: 3px;
+  }
+
+  .score-summary-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #737373;
+    margin-bottom: 0;
+  }
+
+  /* ANIMATIONS */
+  .dimension, .lens {
+    opacity: 0;
+    transform: translateY(12px);
+    animation: fadeUp 0.4s ease forwards;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .dimension:nth-child(1) { animation-delay: 0.05s; }
+  .dimension:nth-child(2) { animation-delay: 0.1s; }
+  .dimension:nth-child(3) { animation-delay: 0.15s; }
+  .dimension:nth-child(4) { animation-delay: 0.2s; }
+  .dimension:nth-child(5) { animation-delay: 0.25s; }
+  .dimension:nth-child(6) { animation-delay: 0.3s; }
+  .dimension:nth-child(7) { animation-delay: 0.35s; }
+  .dimension:nth-child(8) { animation-delay: 0.4s; }
+  .dimension:nth-child(9) { animation-delay: 0.45s; }
+  .dimension:nth-child(10) { animation-delay: 0.5s; }
+
+  .lens:nth-child(2) { animation-delay: 0.1s; }
+  .lens:nth-child(3) { animation-delay: 0.2s; }
+  .lens:nth-child(4) { animation-delay: 0.3s; }
+  .lens:nth-child(5) { animation-delay: 0.4s; }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    .hero .subtitle { font-size: 17px; }
+    .legend { flex-direction: column; gap: 12px; }
+    .score-summary { grid-template-columns: repeat(5, 1fr); }
+    .container { padding: 0 20px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Backroom</div>
+    <h1>Brand Pressure Assessment</h1>
+    <p class="subtitle">DecisionPoint Technologies</p>
+    <span class="tag">Desk Research &middot; Pre-Session Hypotheses</span>
+
+    <div class="score-summary">
+      <div class="score-pip" style="background: var(--score-2);"></div>
+      <div class="score-pip" style="background: var(--score-na);"></div>
+      <div class="score-pip" style="background: var(--score-2);"></div>
+      <div class="score-pip" style="background: var(--score-3);"></div>
+      <div class="score-pip" style="background: var(--score-2);"></div>
+      <div class="score-pip" style="background: var(--score-1);"></div>
+      <div class="score-pip" style="background: var(--score-2);"></div>
+      <div class="score-pip" style="background: var(--score-2);"></div>
+      <div class="score-pip" style="background: var(--score-na);"></div>
+      <div class="score-pip" style="background: var(--score-1);"></div>
+    </div>
+    <div class="score-summary-label">
+      <span>01 Promise-to-Delivery</span>
+      <span>10 Adoption Infrastructure</span>
+    </div>
+  </div>
+</section>
+
+<section class="context">
+  <div class="container">
+    <p>This is a desk-research preview of Backroom's Brand Pressure Assessment for DecisionPoint Technologies. Scores are drawn from the August 2024 Brand Vision Session (19 stakeholders), Backroom's prior brand engagement materials, and publicly available market data.</p>
+    <p>Eight of ten dimensions are scored from desk research. Two dimensions (Internal Alignment and Cultural Integration) require session data and remain unscored. The full BPA deepens every score with primary research, stakeholder interviews, and competitive analysis — producing defensible findings that hold up in a leadership conversation.</p>
+
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--score-1);">1</div>
+        <span>Critical gap</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--score-2);">2</div>
+        <span>Significant gap</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--score-3);">3</div>
+        <span>Functional</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--score-4);">4</div>
+        <span>Strong</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot" style="background: var(--score-na);">?</div>
+        <span>Requires session</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dimensions">
+  <div class="container">
+    <div class="section-header">10 Scored Dimensions &middot; 8 of 10 Scored from Desk Research</div>
+
+    <div class="dimension">
+      <div class="score-circle score-2">2</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">01</span>
+          <span class="dim-name">Promise-to-Delivery Gap</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">Severe underselling. In the Brand Vision Session, Ross Young identified the core gap: "People don't understand the breadth of what we can do… it's a singular view of a multi-dimensional capability." Brian Bukowski confirmed the misconception: the market sees DPT as "a hardware reseller, just focusing in on barcode scanning technology." Meanwhile, the actual company orchestrates end-to-end supply chain solutions across RFID, IoT, machine vision, voice-driven tech, and industrial automation — capabilities the brand doesn't communicate. The merger press positions DPT as "North America's premier enterprise mobility and supply chain solutions provider," but the market hasn't received that message through any channel the buying committee trusts.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-na">?</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">02</span>
+          <span class="dim-name">Internal Alignment</span>
+          <span class="dim-tag tag-session">Requires Session</span>
+        </div>
+        <p class="dim-description">Cannot fully score from desk research. Early signals from the Brand Vision Session show fractures: when asked to describe DPT, the card sort split — Brian called the company "easy to do business with," while Ross and Bertrand said "complex." Keri positioned it as "orchestration of solutions," while others defaulted to legacy Barcoding language. The Q1 2025 internalization effort (training, workshops, ambassador program) suggests leadership already recognized alignment risk. Key question for session: has internalization taken hold across all three acquired entities, or are teams still telling legacy stories?</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-2">2</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">03</span>
+          <span class="dim-name">Narrative Coherence</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">Multiple stories, none told consistently. The Brand Vision Session surfaced at least four different framings of what DPT is: hardware reseller (the misconception), solutions orchestrator (Keri), lifecycle partner (Ross), and enterprise mobility platform (merger press). A brand manual was outlined (name, archetypes, personality, messaging) and internalization training was delivered in Q1 2025 — but the "DPT Difference" still hasn't translated into a unified external narrative. The company's own differentiation exercise revealed the unique value is "orchestration of solution, bringing multiple partners together" — but that language doesn't appear in any market-facing channel.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-3">3</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">04</span>
+          <span class="dim-name">Operational Capacity</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">DPT's strongest dimension. Barcoding and DecisionPoint Systems merged July 2024 under Graham Partners; Acuity was already integrated; Imprint Enterprises acquired September 2025 expanding the consumables portfolio and Midwest operations. The combined entity covers enterprise mobility, RFID, IoT, warehouse automation, labels, and managed services — a genuine full-lifecycle capability. Nominated for ETMA 2026 Innovation of the Year. Cross-selling pipeline is active. The operational engine works; the brand infrastructure around it is what's lagging.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-2">2</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">05</span>
+          <span class="dim-name">Transition Readiness</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">Leadership visibility is concentrated in a small number of people. Ross Young's market relationships and Brian Bukowski's operational presence are the brand's primary connective tissue — but neither has a visible platform. Keri Corbin's LinkedIn profile assessment shows her "About Me section is currently being underutilized" and her audience of senior executives and PE operators is reachable but not being reached. If any senior leader transitions, the brand loses market presence it can't replace because it was never systematized. The EGC pilot is designed to distribute this risk across five champions.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-1">1</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">06</span>
+          <span class="dim-name">Audience Translation</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">The buying committee has expanded — CTO, IT director, warehouse lead, operations — but the brand speaks to none of them specifically. Brian identified in the Vision Session that DPT "covers more industries than any other company," yet this breadth creates a translation problem: there is no audience-specific messaging for any vertical or buying role. Keri's playbook identifies her lurker audience as "senior executives in supply chain, logistics, and enterprise operations" and "founders, integrators, and private equity operators navigating growth or M&A" — exactly the people who should be hearing from DPT's leaders, and currently aren't.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-2">2</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">07</span>
+          <span class="dim-name">Market Position & Risk</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">DPT's integrated capabilities are genuinely differentiated — Zebra, Honeywell, and SATO are OEM partners, not competitors, and no other integrator combines Barcoding's supply chain depth with DecisionPoint's enterprise mobility and Imprint's consumables footprint. But this position is invisible. The merger press release got trade coverage (Modern Materials Handling, BusinessWire) and then went quiet. DPT's team goes to MODEX and doesn't take a photo. Competitors with half the technical depth are building trust through LinkedIn thought leadership, podcasts, and event presence that DPT's experts should own. Every month without visible leaders is a month the market writes DPT's narrative for them.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-2">2</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">08</span>
+          <span class="dim-name">Architecture Complexity</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">Four entities under one holding company: Barcoding (supply chain optimization, est. 2002), DecisionPoint Systems (enterprise mobility, publicly traded pre-merger), Acuity (integrated pre-merger), and Imprint Enterprises (consumables, acquired Sept 2025). The unified brand launched January 2025 under DecisionPoint Technologies, but the architecture questions remain: which legacy names persist in market? How do service lines map to the combined entity? Does the customer who knew Barcoding understand they're now DPT? The Brand Manual outlined naming, archetypes, and messaging — but portfolio architecture and software platform naming were explicitly deferred. This work is needed but should be sequenced after the foundational narrative and leadership visibility are established.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-na">?</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">09</span>
+          <span class="dim-name">Cultural Integration</span>
+          <span class="dim-tag tag-session">Requires Session</span>
+        </div>
+        <p class="dim-description">Cannot fully score from desk research, but the signal is loud. Gayle Frey stated directly in the Brand Vision Session: "I think we're in a culture crisis right now a bit." The Barcoding brand survey questions were designed to probe exactly this — onboarding, pride, brand ambassador identification, and "what does it feel like to work here." Kara flagged post-session that employee feedback required deeper follow-up. Three acquisitions in under two years creates cultural integration risk by default; the question is how deep it goes now that internalization training has been delivered.</p>
+      </div>
+    </div>
+
+    <div class="dimension">
+      <div class="score-circle score-1">1</div>
+      <div>
+        <div class="dim-header">
+          <span class="dim-number">10</span>
+          <span class="dim-name">Adoption Infrastructure</span>
+          <span class="dim-tag tag-desk">Desk Research</span>
+        </div>
+        <p class="dim-description">Foundational pieces exist but an employee advocacy system does not. The Q1 2025 engagement delivered brand training (3 leadership sessions, 6 workshops, AMA hours), brand templates, and a 10–15 person ambassador program. A brand manual was outlined. But no publishing cadence, no content engine, no mechanism for SMEs to translate expertise into market-facing visibility. Brian and Keri have individual LinkedIn playbooks from Backroom, but no systematic EGC program connects their output to the DPT brand. The infrastructure to enforce and distribute brand standards at scale doesn't exist yet — this is the dimension the employee advocacy pilot addresses first.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="pattern">
+  <div class="container">
+    <h2>The Pattern</h2>
+    <p>DecisionPoint is a company whose capabilities dramatically outpace its brand. Three acquisitions integrated under Graham Partners, a genuine full-lifecycle supply chain capability, ETMA Innovation nomination, premium OEM partnerships with Zebra and Honeywell — the operational foundation is real and defensible.</p>
+    <p>But the infrastructure to communicate, protect, and transfer that value to the market has not kept pace. The Brand Vision Session surfaced this clearly: Ross said the market has "a singular view of a multi-dimensional capability." Brian said they're still seen as "a hardware reseller." The brand is strongest where it is invisible (technical delivery, partner relationships) and weakest where it is visible (leadership platforms, audience-specific messaging, market presence).</p>
+    <p>The internalization work in Q1 2025 built a foundation. What's missing is the external engine — the system that turns internal alignment into market-facing visibility. That's the gap this engagement is designed to close.</p>
+  </div>
+</section>
+
+<section class="lenses">
+  <div class="container">
+    <div class="section-header">Four Lenses</div>
+
+    <div class="lens">
+      <div class="lens-name">Category Ownership</div>
+      <div class="lens-question">Can the market identify what DPT owns?</div>
+      <div class="lens-dims">Narrative Coherence &middot; Market Position &middot; Architecture</div>
+      <p class="lens-finding">DPT has not claimed a category. The Vision Session differentiation exercise identified "orchestration of solution, bringing multiple partners together" as the unique value — but this language appears nowhere in market-facing channels. Four acquired brands, a unified name since January 2025, but no unified external story the market can repeat.</p>
+    </div>
+
+    <div class="lens">
+      <div class="lens-name">Customer Stickiness</div>
+      <div class="lens-question">What holds customers in place — and is it transferable?</div>
+      <div class="lens-dims">Transition Readiness &middot; Audience Translation</div>
+      <p class="lens-finding">Stickiness is driven by relationships and technical expertise, not structural lock-in. Ross's industry relationships and Brian's operational credibility are real assets — but they're personal, not branded. The expanded buying committee (CTO, IT director, warehouse lead, operations) means more seats to reach, and the brand currently reaches none of them proactively. Keri's audience analysis confirms the opportunity: senior supply chain executives and PE operators are reachable on LinkedIn but aren't hearing from DPT's leaders.</p>
+    </div>
+
+    <div class="lens">
+      <div class="lens-name">Competitive Defensibility</div>
+      <div class="lens-question">What can't be copied, even with money?</div>
+      <div class="lens-dims">Market Position &middot; Operational Capacity &middot; Adoption Infrastructure</div>
+      <p class="lens-finding">DPT's integrated capabilities are the moat — no competitor combines Barcoding's supply chain optimization with DecisionPoint's enterprise mobility, Acuity's services, and Imprint's consumables under one roof. OEM partnerships with Zebra, Honeywell, and SATO are structural advantages. But defensibility without visibility is a wasting asset. The merger got trade press coverage and then went quiet. Competitors are building the trust relationships DPT's people should own.</p>
+    </div>
+
+    <div class="lens">
+      <div class="lens-name">Brand & Leadership Assets</div>
+      <div class="lens-question">What protected, visible assets does the brand hold?</div>
+      <div class="lens-dims">Promise-to-Delivery &middot; Architecture &middot; Adoption Infrastructure</div>
+      <p class="lens-finding">Brand training and templates were delivered in Q1 2025. Individual LinkedIn playbooks exist for Brian and Keri. A 10–15 person ambassador program was launched internally. But there's no systematic content engine, no publishing cadence, and no mechanism to scale advocacy beyond the people Backroom has touched directly. The assets are foundational — what's missing is the system that makes them compound.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="next">
+  <div class="container">
+    <h2>What the Full Diagnostic Includes</h2>
+    <ul class="next-list">
+      <li>All 10 dimensions scored from primary research, stakeholder interviews, and market data</li>
+      <li>Specific, citable findings with evidence trails</li>
+      <li>Four-lens analysis mapping findings to business outcomes</li>
+      <li>Prioritized recommendations sequenced to your timeline</li>
+      <li>A living scorecard that gets re-scored as the business evolves</li>
+    </ul>
+
+    <div class="next-cta">
+      <h3>The BPA is included in Phase 1.</h3>
+      <p>For DecisionPoint, the diagnostic runs alongside the employee advocacy pilot — so findings inform content strategy in real time.</p>
+      <p style="margin-top: 16px; color: var(--text); font-weight: 500;">Kara Redman &middot; kara@backroom.io &middot; backroom.io</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>CONFIDENTIAL &middot; PREPARED BY BACKROOM FOR DECISIONPOINT TECHNOLOGIES &middot; APRIL 2026</p>
+    <p style="margin-top: 4px;">DESK RESEARCH PREVIEW — PRE-SESSION HYPOTHESES, NOT A COMPLETED ASSESSMENT</p>
+  </div>
+</footer>
+
+</body>
+</html>
